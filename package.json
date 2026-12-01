@@ -69,7 +69,7 @@
   },
   "devDependencies": {
     "@entro314labs/release-kit": "^3.0.0",
-    "oxfmt": "^0.77.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.92.0",
     "oxlint-tsgolint": "^7.0.2006"
   },
