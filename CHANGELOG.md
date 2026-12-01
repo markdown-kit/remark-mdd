@@ -17,6 +17,10 @@ All notable changes to @markdownkit/remark-mdd.
 - **Frontmatter values of the wrong type or empty are reported.** `date`, `effective-date`, `expiration-date`, `due-date`, `version`, `status`, `language` and `total-amount` that are not strings (a number, boolean, list or empty `field:`) are an `INVALID_FIELD_TYPE` error; `version: 1.5` passed before, and `version: 1.0` (which YAML reads as the number 1) was reported as the invalid version `"1"`. The suggestion is to quote the value. An empty string (`status: ""`) is checked against the field's format instead of being skipped. A field the specific checks already report no longer also gets a `SCHEMA_VIOLATION` (a numeric `title` was reported twice).
 - **An MDD 2 `::page-break` closed by `::` after a blank line is a legacy page break again.** 4.0.0 only recognised the closer on the very next line and reported `::page-break`, blank line, `::` as an `ORPHANED_END_MARKER`, although the renderer reads it as one page break (and 3.0.0 accepted it). It now validates with a `LEGACY_DIRECTIVE_SYNTAX` warning.
 
+### Removed
+
+- Automated test suite (`test/`, `node:test` specs and their fixtures), the `test` script and test-only dev dependencies (`remark`, `remark-directive`, `remark-gfm`).
+
 ## [4.1.0] - 2026-09-16
 
 ### Added
